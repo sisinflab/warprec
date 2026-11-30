@@ -447,6 +447,7 @@ def remote_complete_model(
                 str(outcome.best_checkpoint_path),
                 outcome.best_params or {},
                 main_dataset,
+                checkpoint_filesystem=outcome.best_checkpoint_filesystem,
             )
             outcome = replace(
                 outcome,

@@ -178,6 +178,8 @@ class TrainingOutcome:
         report (dict): Summary report of the optimization.
         best_iter (int): The best training iteration.
         best_checkpoint_path (Optional[str]): Path of the best trial checkpoint.
+        best_checkpoint_filesystem (Optional[pyarrow.fs.FileSystem]): The
+            filesystem that path belongs to.
     """
 
     status: str
@@ -186,6 +188,7 @@ class TrainingOutcome:
     report: dict = field(default_factory=dict)
     best_iter: int = 0
     best_checkpoint_path: Optional[str] = None
+    best_checkpoint_filesystem: Optional[pyarrow.fs.FileSystem] = None
 
     @property
     def interrupted(self) -> bool:
@@ -404,6 +407,7 @@ class Trainer:
             report=report,
             best_iter=best_iter,
             best_checkpoint_path=str(best_checkpoint_path),
+            best_checkpoint_filesystem=best_result.filesystem,
         )
 
     def train_multiple_fold(
@@ -981,6 +985,7 @@ class Trainer:
         checkpoint_path: str,
         best_params: dict,
         dataset: Dataset,
+        checkpoint_filesystem: Optional[pyarrow.fs.FileSystem] = None,
     ) -> Recommender:
         """Loads the model state from a trial checkpoint.
 
@@ -992,6 +997,9 @@ class Trainer:
             checkpoint_path (str): The path of the checkpoint to load.
             best_params (dict): The hyperparameters of the model.
             dataset (Dataset): The dataset the model was trained on.
+            checkpoint_filesystem (Optional[pyarrow.fs.FileSystem]): The
+                filesystem the checkpoint is stored in. Defaults to the one its
+                path names.
 
         Returns:
             Recommender: The reconstructed model.
@@ -999,12 +1007,18 @@ class Trainer:
         model_class = model_registry.get_class(model_name)
 
         if issubclass(model_class, IterativeRecommender):
-            model = model_class.from_checkpoint(
-                torch.load(
-                    Path(checkpoint_path) / "checkpoint.ckpt",
+            # Opened through Ray Train, so remote storage works too
+            checkpoint = ray.train.Checkpoint(
+                checkpoint_path, filesystem=checkpoint_filesystem
+            )
+            with checkpoint.as_directory() as checkpoint_dir:
+                state = torch.load(
+                    Path(checkpoint_dir) / "checkpoint.ckpt",
                     weights_only=False,
                     map_location="cpu",
-                ),
+                )
+            model = model_class.from_checkpoint(
+                state,
                 interactions=dataset.train_set,
                 transactions=dataset.train_transactions,
                 knowledge=dataset.knowledge,
