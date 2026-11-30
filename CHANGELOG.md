@@ -2,6 +2,58 @@
 
 <!-- version list -->
 
+## v2.3.1 (2026-11-30)
+
+### Bug Fixes
+
+- The best model of a search loads from remote storage, its checkpoint opened on the filesystem the
+  search kept it in
+  ([`5768e61`](https://github.com/sisinflab/warprec/commit/5768e610d64e3e3b44481f9ff56eda0eac12d949))
+
+### Documentation
+
+- Guide 12 is titled Cross-Paradigm Benchmarking, folder, notebook and docs page included
+  ([`8b432d0`](https://github.com/sisinflab/warprec/commit/8b432d05ee71285cbd6d446618c4aec789739f73))
+
+- Guide 18 follows the paper: a compute-heavy LightGCN, four CPUs per trial, DDP for both models,
+  and no swarm section
+  ([`77ded78`](https://github.com/sisinflab/warprec/commit/77ded78f28318a18112d09c54da81fae0c7cd26e))
+
+- Guide 18 gives each DDP worker the four CPUs a single-GPU trial has
+  ([`078a234`](https://github.com/sisinflab/warprec/commit/078a234ec678250c09a73cbd9670e8c309e82a7a))
+
+- Guide 18 has Ray Train collect reports every 0.1 seconds, as its epochs are shorter than the
+  default 2
+  ([`9cfd5b1`](https://github.com/sisinflab/warprec/commit/9cfd5b1dca057c2e58d8e2eaa37d5e2ab43455b1))
+
+- Guide 18 is run on two RTX 4090 and explains what packing, ASHA and DDP buy on MovieLens-100K, and
+  why
+  ([`ffdd84a`](https://github.com/sisinflab/warprec/commit/ffdd84acbf2df8b3fc5b80adf4a499a21b0fdd0e))
+
+- Guide 18 tunes BPR and LightGCN on two GPUs, packing trials, pruning with ASHA, training with DDP
+  and running a swarm, with the time and energy of each
+  ([`6a8a847`](https://github.com/sisinflab/warprec/commit/6a8a84741b069b973dfead6a235b5666160928a4))
+
+- The custom models guide runs the design configuration on Ray through the train pipeline, with the
+  same results
+  ([`ce3f881`](https://github.com/sisinflab/warprec/commit/ce3f881c7383e51ffad0449dccbd3193ba6b2600))
+
+- The evaluation guide compares seven models across families on one split and counts what each
+  correction keeps significant
+  ([`9cf91ca`](https://github.com/sisinflab/warprec/commit/9cf91cae8bb9fb983b84c9d7274b7498d3bf3140))
+
+- The guide tables mention the new sections of guides 12, 15 and 17
+  ([`ff6860c`](https://github.com/sisinflab/warprec/commit/ff6860c56ca424513b50ecd3be21deec0b1e0e0d))
+
+- The guides are named after what they show, folders and notebooks included, guides 12, 15 and 17
+  after the use cases they end on
+  ([`92804c0`](https://github.com/sisinflab/warprec/commit/92804c07b3c1a2aea2193a764829a25e059496dc))
+
+- The serving guide checks a served model against its run: every list identical, re-ranker included,
+  and the same nDCG, where scoring by hand is not
+  ([`1a2a975`](https://github.com/sisinflab/warprec/commit/1a2a975a9e57cf04461575557e9f731093ef3964))
+
+
 ## v2.3.0 (2026-10-30)
 
 ### Documentation
