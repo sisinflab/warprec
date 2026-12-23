@@ -270,3 +270,7 @@ For questions or suggestions, feel free to contact us at:
 * **Sabino Roccotelli** - sabino.roccotelli@wideverse.com
 * **Vito Walter Anelli** - vitowalter.anelli@poliba.it
 * **Joseph Trotta** - joseph.trotta@ovs.it
+
+Project supervision:
+
+* **Tommaso Di Noia** - tommaso.dinoia@poliba.it
